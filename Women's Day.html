@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Women's Day Message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#fde4ec;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* Flower background */
+
+.flowers{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.flower{
+position:absolute;
+top:-50px;
+font-size:24px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+/* Card */
+
+.container{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+width:350px;
+text-align:center;
+z-index:2;
+}
+
+h1{
+color:#d81b60;
+}
+
+input{
+padding:10px;
+font-size:16px;
+border-radius:10px;
+border:1px solid #ccc;
+width:80%;
+margin-top:15px;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+font-size:16px;
+border:none;
+border-radius:25px;
+background:#d81b60;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ad1457;
+}
+
+/* second page */
+
+#page2{
+display:none;
+}
+
+/* handwriting */
+
+.handwriting{
+font-size:42px;
+color:#c2185b;
+font-family:'Dancing Script',cursive;
+border-right:3px solid;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+margin:auto;
+animation:typing 3s steps(30,end) forwards,
+blink .7s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:100%}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+.message{
+margin-top:30px;
+font-size:20px;
+color:#444;
+opacity:0;
+animation:fade 2s ease forwards;
+animation-delay:3s;
+}
+
+@keyframes fade{
+to{opacity:1}
+}
+
+/* restart button */
+
+.restart{
+background:#6a1b9a;
+margin-top:30px;
+}
+
+.restart:hover{
+background:#4a148c;
+}
+
+/* watermark */
+
+.watermark{
+position:fixed;
+bottom:10px;
+right:15px;
+font-size:12px;
+color:#555;
+opacity:0.6;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<!-- PAGE 1 -->
+
+<div class="container" id="page1">
+
+<h1>Enter a Name</h1>
+<p>A special message is waiting today </p>
+
+<input type="text" id="nameInput" placeholder="Type the name">
+
+<br>
+
+<button onclick="nextPage()">Continue</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="container" id="page2">
+
+<div class="handwriting" id="handName"></div>
+
+<div class="message">
+ Happy International Women's Day 
+<br><br>
+Strong, inspiring and graceful women
+make the world a brighter place.
+<br><br>
+Today is your day. Keep shining 
+</div>
+
+<button class="restart" onclick="restartPage()">Start Again</button>
+
+</div>
+
+<div class="watermark">
+Made for you by: Dali Science
+</div>
+
+<script>
+
+function nextPage(){
+
+let name=document.getElementById("nameInput").value;
+
+if(name.trim()==""){
+alert("Please enter a name.");
+return;
+}
+
+document.getElementById("page1").style.display="none";
+document.getElementById("page2").style.display="block";
+
+const handName=document.getElementById("handName");
+
+handName.style.animation="none";
+handName.offsetHeight;
+handName.style.animation=null;
+
+handName.textContent=name;
+
+}
+
+function restartPage(){
+
+document.getElementById("nameInput").value="";
+
+document.getElementById("page2").style.display="none";
+document.getElementById("page1").style.display="block";
+
+const handName=document.getElementById("handName");
+handName.textContent="";
+handName.style.width="0";
+
+}
+
+/* flower animation */
+
+const flowerContainer=document.getElementById("flowers");
+
+function createFlower(){
+
+const flower=document.createElement("div");
+
+flower.classList.add("flower");
+
+flower.innerHTML="";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.animationDuration=(5+Math.random()*5)+"s";
+
+flower.style.fontSize=(20+Math.random()*20)+"px";
+
+flowerContainer.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},10000);
+
+}
+
+setInterval(createFlower,400);
+
+</script>
+
+</body>
+</html>
